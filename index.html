@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alquila Car</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    background:gray;
+    font-family:Arial, sans-serif;
+    color:white;
+}
+
+.contenedor{
+    width:96%;
+    margin:20px auto;
+    background:black;
+    padding:10px;
+}
+
+.principal{
+    display:flex;
+    gap:15px;
+}
+
+.columna{
+    flex:1;
+}
+
+.logo{
+    text-align:center;
+    margin-bottom:10px;
+}
+
+.logo img{
+    width:80%;
+    max-width:300px;
+}
+
+.titulo-blanco{
+    background:white;
+    color:black;
+    text-align:center;
+    font-weight:bold;
+    font-size:18px;
+    padding:4px;
+    margin-bottom:5px;
+}
+
+h3{
+    border-bottom:2px solid white;
+    padding-bottom:5px;
+    margin-bottom:10px;
+}
+
+label{
+    display:block;
+    margin:4px 0;
+}
+
+input[type="text"],
+input[type="email"]{
+    height:22px;
+}
+
+.linea{
+    border-top:2px solid white;
+    margin:10px 0;
+}
+
+/* IMAGENES DE MARCAS */
+
+.marcas{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    justify-items:center;
+    align-items:center;
+    margin-top:20px;
+}
+
+.marcas img{
+    width:110px;
+    height:110px;
+    object-fit:contain;
+}
+
+.marcas img:nth-child(4){
+    grid-column:1;
+}
+
+.marcas img:nth-child(5){
+    grid-column:2 / span 2;
+    width:170px;
+}
+
+/* BOTON */
+
+.boton{
+    text-align:center;
+    margin-top:15px;
+}
+
+button{
+    padding:5px 15px;
+    cursor:pointer;
+}
+
+/* FOOTER */
+
+footer{
+    background:gray;
+    text-align:center;
+    font-size:18px;
+    font-weight:bold;
+    padding:15px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:800px){
+
+    .principal{
+        flex-direction:column;
+    }
+
+    .marcas{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .marcas img:nth-child(5){
+        grid-column:auto;
+    }
+
+    input[type="text"],
+    input[type="email"]{
+        width:90%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <div class="principal">
+
+        <!-- COLUMNA 1 -->
+
+        <div class="columna">
+
+            <div class="logo">
+                <img src="imagenes/LogoAgenciaAutos.png" alt="Logo">
+            </div>
+
+            <div class="titulo-blanco">
+                RENTA DE AUTOS DE LUJO
+            </div>
+
+            <h3>DATOS DEL CLIENTE</h3>
+
+            NOMBRE:
+            <input type="text" size="28"><br><br>
+
+            DIRECCION:
+            <input type="text" size="35"><br><br>
+
+            TELEFONO:
+            <input type="text" size="18"><br><br>
+
+            EMAIL:
+            <input type="email" size="22"><br>
+
+            <div class="linea"></div>
+
+            FECHA DE RENTA:
+
+            <select>
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+            </select>
+
+            <select>
+                <option>ENERO</option>
+                <option>FEBRERO</option>
+                <option>MARZO</option>
+            </select>
+
+            2023
+
+            <br><br>
+
+            NUMERO DE DIAS:
+            <input type="text" size="4">
+
+        </div>
+
+        <!-- COLUMNA 2 -->
+
+        <div class="columna">
+
+            <h3>MARCA DE PREFERENCIA</h3>
+
+            <label><input type="radio" name="marca"> Mercedes Benz</label>
+            <label><input type="radio" name="marca"> BMW</label>
+            <label><input type="radio" name="marca"> PORSCHE</label>
+            <label><input type="radio" name="marca"> Audi</label>
+            <label><input type="radio" name="marca"> INFINITI</label>
+
+            <div class="linea"></div>
+
+            <div class="marcas">
+
+                <img src="imagenes/mercedes-benz-logo.png" alt="Mercedes">
+
+                <img src="imagenes/BMW-logo.png" alt="BMW">
+
+                <img src="imagenes/porsche.png" alt="Porsche">
+
+                <img src="imagenes/audi-logo.png" alt="Audi">
+
+                <img src="imagenes/infiniti.png" alt="Infiniti">
+
+            </div>
+
+        </div>
+
+        <!-- COLUMNA 3 -->
+
+        <div class="columna">
+
+            <h3>MODELO</h3>
+
+            <label><input type="radio" name="modelo"> Sedan</label>
+            <label><input type="radio" name="modelo"> Deportivo</label>
+            <label><input type="radio" name="modelo"> SUV</label>
+            <label><input type="radio" name="modelo"> Familiar</label>
+
+            <br>
+
+            <h3>SERVICIOS EXTRA</h3>
+
+            <p>
+                La renta del auto puede estar acompañado de servicios extras:
+            </p>
+
+            <label><input type="checkbox"> Contratacion de chofer all day</label>
+
+            <label><input type="checkbox"> Traslado Hotel/Aeropuerto</label>
+
+            <label><input type="checkbox"> Kilometraje libre</label>
+
+            <label><input type="checkbox"> Auto Electrico</label>
+
+            <label><input type="checkbox"> Esterilizacion diaria nocturna</label>
+
+            <label><input type="checkbox"> Internet Wifi In Car</label>
+
+            <div class="boton">
+                <button>Hacer tu reservacion</button>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+
+    Pagina elaborada por: Mauricio Vera <br>
+    Liga al Dominio personal <br>
+    Todos los derechos reservados
+
+</footer>
+
+</body>
+</html>
